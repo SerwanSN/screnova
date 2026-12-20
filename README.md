@@ -12,7 +12,9 @@
 >
 > 🙏 **Special thanks to the scrcpy team** — Our sincere gratitude to the [scrcpy](https://github.com/Genymobile/scrcpy) team and all its contributors for their outstanding effort in building the original program that made this project possible.
 
-> مشروع مستقل غير تابع لـ Genymobile أو فريق scrcpy. | An independent project, not affiliated with or endorsed by Genymobile or the scrcpy team.
+> مشروع مستقل غير تابع لـ Genymobile أو فريق scrcpy.
+>
+> An independent project, not affiliated with or endorsed by Genymobile or the scrcpy team.
 
 ![الواجهة الرئيسية — الثيم الداكن | Main interface — dark theme](docs/screenshot-ar-dark.png)
 
@@ -95,10 +97,10 @@ Enable "Record screen", choose the save folder, and start the session. Video is 
 Building requires **MSYS2 UCRT64** on Windows (for example installed at `D:\dev\msys64`) with the packages: `mingw-w64-ucrt-x86_64-{gcc,pkgconf,meson,ninja,sdl3,ffmpeg,libusb,make}`.
 
 ```bash
-tools/build-client.sh     # بناء scrcpy.exe مع scrcpy-server الجاهز (portable) | build scrcpy.exe with the prebuilt server
-tools/build-host.sh       # بناء Screnova.exe (مضيف WebView2) | build Screnova.exe (WebView2 host)
-tools/package-dist.sh     # تجميع dist/Screnova | assemble dist/Screnova
-tools/export-github.sh    # تجهيز مجلد النشر + الحزمة + بصمات SHA-256 | prepare export folder + zip + SHA-256
+tools/build-client.sh     # build scrcpy.exe with the prebuilt server (portable)
+tools/build-host.sh       # build Screnova.exe (WebView2 host)
+tools/package-dist.sh     # assemble dist/Screnova
+tools/export-github.sh    # prepare export folder + zip + SHA-256
 ```
 
 دليل النشر الكامل (تجهيز المستودع، الوسم، Release، البصمات): [PUBLISHING.md](PUBLISHING.md) — وسجل التغييرات في [CHANGELOG.md](CHANGELOG.md).
