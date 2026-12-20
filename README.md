@@ -2,7 +2,9 @@
 
 **مرآة هاتف أندرويد بواجهة عصرية — Modern Android Mirroring for Windows**
 
-🌍 **اختر لغتك / Choose your language:** [العربية](#العربية) · [English](#english)
+🌍 **اختر لغتك:** [العربية](#العربية) · [English](#english)
+
+🌍 **Choose your language:** [العربية](#العربية) · [English](#english)
 
 ![الواجهة الرئيسية — الثيم الداكن](docs/screenshot-ar-dark.png)
 
