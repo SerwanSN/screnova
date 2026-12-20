@@ -1,0 +1,15 @@
+Screnova
+Copyright (C) 2026 Screnova contributors
+
+This product is based on scrcpy v5.1:
+  Copyright (C) Romain Vimont / Genymobile
+  https://github.com/Genymobile/scrcpy
+  Licensed under the Apache License, Version 2.0.
+
+Modifications for Screnova (2026): native Win32/WebView2 launcher, multi-language
+interface (Arabic, English, Urdu, Indonesian, Turkish, Persian, French), branding,
+wireless setup wizard, packaging scripts and documentation.
+
+Screnova is an independent project and is not affiliated with or endorsed by
+Genymobile or the scrcpy authors. "scrcpy" is used only to describe the upstream
+project on which this work is based.

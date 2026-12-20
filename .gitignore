@@ -1,0 +1,19 @@
+# Build outputs
+scrcpy/build-win64/
+host/build/
+**/__pycache__/
+*.pyc
+*.log
+
+# Release packages (publish them via GitHub Releases instead)
+dist/
+
+# Local runtime / test artifacts
+settings.ini
+window.ini
+recordings/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

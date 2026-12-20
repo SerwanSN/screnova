@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screnova</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <rect x="14" y="7" width="20" height="34" rx="6" fill="#ffffff"/>
+    <rect x="16.5" y="10" width="15" height="28" rx="3.5" fill="#0b1224"/>
+    <circle cx="20" cy="31" r="2.1" fill="#2dd4bf"/>
+    <path d="M21.5 27.6c2.2 0 4 1.1 4.6 3.2" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M19.6 25.2c3.4-.4 6.6 1.4 8 4.6" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.2" width="11" height="19.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 18.2h3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-3.9L4 9m0 0V4m0 5h5M4 13a8 8 0 0 0 14.6 3.9L20 15m0 0v5m0-5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.3c0-1 1.1-1.7 2-1.1l10 6.2c.8.5.8 1.7 0 2.2l-10 6.2c-.9.6-2-.1-2-1.1V5.3z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9.2a15 15 0 0 1 19 0M5.8 12.6a10 10 0 0 1 12.4 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v15m0 0-3.2-3.2M12 18l3.2-3.2M12 8.5 8.8 11M12 8.5 15.2 11M12 5.8 10.2 7.4M12 5.8l1.8 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="20" r="1.6" fill="currentColor"/><rect x="6.9" y="9.4" width="3.8" height="3.8" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5V6.9a2.4 2.4 0 0 0-2.4-2.4H6.9a2.4 2.4 0 0 0-2.4 2.4v6.2a2.4 2.4 0 0 0 2.4 2.4h1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.2c0-.9.7-1.7 1.7-1.7h1.6c1 0 1.7.8 1.7 1.7V7M6.5 7l.8 11.2c.1 1.1 1 1.8 2 1.8h5.4c1 0 1.9-.7 2-1.8L17.5 7M10.2 11v5M13.8 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.3c0-1.2 1-2.3 2.3-2.3h3.4c.7 0 1.4.4 1.8.9l1 1.4h6.2c1.3 0 2.3 1 2.3 2.3v6.9c0 1.3-1 2.3-2.3 2.3H5.8c-1.3 0-2.3-1-2.3-2.3V7.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3.5 8V6.8c0-1.2 1-2.3 2.3-2.3h3.4c.7 0 1.4.4 1.8.9l1 1.4h6.2c1.3 0 2.3 1 2.3 2.3v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.6 19.6h13.6c1 0 1.9-.6 2.2-1.6l1.4-4.4c.3-1-.4-1.9-1.4-1.9H7.1c-1.2 0-2.2.8-2.5 1.9L3.2 18c-.2.9.4 1.6 1.4 1.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><rect x="4.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5V6.9a2 2 0 0 1 2-2h6.1a2 2 0 0 1 2 2v6.1a2 2 0 0 1-2 2h-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6.5 9.3 5.5 5.4 5.5-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4.2 4.2 0 0 0 5.9 0l3.1-3.1a4.2 4.2 0 0 0-5.9-5.9l-1.3 1.3M13.8 10.2a4.2 4.2 0 0 0-5.9 0l-3.1 3.1a4.2 4.2 0 0 0 5.9 5.9l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8 5.4 13.1c-.3.4 0 1 .5 1h4.9l-1 7.1 7.8-10.3c.3-.4 0-1-.5-1h-4.9l1-7.1z" fill="currentColor"/></symbol>
+  <symbol id="i-balance" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3.2 3.2 0 0 0 5 0L5 7zm14 0-2.5 6a3.2 3.2 0 0 0 5 0L19 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8c.2.5.6.9 1.1 1.1l4.5 1.7-4.5 1.7c-.5.2-.9.6-1.1 1.1L11 18c-.1.3-.5.3-.6 0l-1.6-4.4c-.2-.5-.6-.9-1.1-1.1L3.2 10.8 7.7 9.1c.5-.2.9-.6 1.1-1.1L11 3.5c.1-.3.5-.3.6 0zM18.5 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="currentColor"/></symbol>
+  <symbol id="i-tune2" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="15" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="10" cy="18" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8 12.3 2.7 2.7 5.3-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.6 21.2 19c.4.8-.1 1.7-1 1.7H3.8c-.9 0-1.4-.9-1-1.7L12 3.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9.5v4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-err" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m9 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="shell">
+  <header class="titlebar" id="titlebar">
+    <div class="tb-left">
+      <div class="tb-logo"><svg viewBox="0 0 48 48"><use href="#i-logo"/></svg></div>
+      <div class="tb-brand">
+        <span class="tb-name">Screnova</span>
+        <span class="tb-ver" id="verChip">v1.0</span>
+      </div>
+    </div>
+    <div class="tb-center">
+      <div class="status-pill" id="statusPill" data-kind="idle">
+        <span class="status-dot"></span>
+        <span id="statusText">جاهز</span>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn" id="themeBtn" data-i18n-title="themeTitle"><svg class="icon"><use id="themeIcon" href="#i-sun"/></svg></button>
+      <div class="lang-wrap" id="langWrap">
+        <button class="tb-btn lang-btn" id="langBtn" data-i18n-title="langTitle" aria-haspopup="true" aria-expanded="false">
+          <svg class="icon"><use href="#i-globe"/></svg><span id="langCode">AR</span>
+        </button>
+        <div class="lang-menu" id="langMenu" hidden></div>
+      </div>
+      <div class="tb-sep"></div>
+      <button class="win-btn" id="minBtn" data-i18n-title="minTitle"><svg class="icon"><use href="#i-minus"/></svg></button>
+      <button class="win-btn" id="maxBtn" data-i18n-title="maxTitle"><svg class="icon"><use id="maxIcon" href="#i-maximize"/></svg></button>
+      <button class="win-btn win-close" id="closeBtn" data-i18n-title="closeTitle"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero / device -->
+    <section class="card hero reveal" style="--d:0">
+      <div class="hero-top">
+        <div class="device-area">
+          <div class="hero-eyebrow">
+            <span data-i18n="connectedDevice">الجهاز المتصل</span>
+            <span class="chip" id="connChip" hidden><svg class="icon"><use id="connIcon" href="#i-usb"/></svg><span id="connChipText">USB</span></span>
+            <span class="chip" id="stateChip" hidden><span class="chip-dot"></span><span id="stateChipText"></span></span>
+          </div>
+          <div class="device-row">
+            <div class="device-avatar" id="deviceAvatar"><svg class="icon"><use href="#i-phone"/></svg></div>
+            <div class="select-wrap hero-select">
+              <select id="deviceSelect" aria-label="device"></select>
+              <span class="select-chevron"><svg class="icon"><use href="#i-chevron"/></svg></span>
+            </div>
+            <button class="icon-btn" id="refreshBtn" data-i18n-title="refreshTitle"><svg class="icon"><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-xl" id="startBtn" disabled>
+            <span class="btn-ico"><svg class="icon"><use href="#i-play"/></svg></span>
+            <span id="startLabel" data-i18n="start">تشغيل المرآة</span>
+          </button>
+          <button class="btn btn-stop btn-xl" id="stopBtn" disabled>
+            <span class="btn-ico"><svg class="icon"><use href="#i-stop"/></svg></span>
+            <span data-i18n="stop">إيقاف</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="wifi-group">
+          <span class="wifi-tag"><svg class="icon"><use href="#i-wifi"/></svg><span data-i18n="wireless">لاسلكي</span></span>
+          <div class="input-wrap">
+            <input id="hostInput" type="text" dir="ltr" placeholder="192.168.1.5:5555" spellcheck="false" autocomplete="off" data-i18n-placeholder="hostPlaceholder">
+          </div>
+          <button class="btn btn-soft btn-md" id="connectBtn"><span class="btn-ico"><svg class="icon"><use href="#i-wifi"/></svg></span><span data-i18n="connect">اتصال</span></button>
+          <button class="btn btn-ghost btn-md" id="disconnectBtn" data-i18n="disconnect">فصل</button>
+          <button class="btn btn-ghost btn-md" id="wifiSetupBtn" data-i18n-title="quickSetupTitle"><svg class="icon"><use href="#i-sparkles"/></svg><span data-i18n="quickSetup">إعداد سريع</span></button>
+        </div>
+        <div class="hero-note"><svg class="icon"><use href="#i-usb"/></svg><span data-i18n="usbHint">أو وصّل الهاتف عبر USB وسيظهر تلقائيًا</span></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="col-left">
+        <!-- Quality card -->
+        <section class="card reveal" style="--d:1">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="title-ico"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <h2 data-i18n="qualityTitle">جودة العرض والأداء</h2>
+            </div>
+            <div class="summary-chip" id="qualitySummary" dir="ltr"></div>
+          </div>
+          <div class="segmented" id="presetSeg" role="group">
+            <button class="seg-btn" data-preset="0"><svg class="icon"><use href="#i-bolt"/></svg><span data-i18n="preset0">سلس</span></button>
+            <button class="seg-btn" data-preset="1"><svg class="icon"><use href="#i-balance"/></svg><span data-i18n="preset1">متوازن</span></button>
+            <button class="seg-btn" data-preset="2"><svg class="icon"><use href="#i-sparkles"/></svg><span data-i18n="preset2">جودة عالية</span></button>
+            <button class="seg-btn" data-preset="3"><svg class="icon"><use href="#i-tune2"/></svg><span data-i18n="preset3">مخصص</span></button>
+          </div>
+          <div class="fields-grid">
+            <label class="field">
+              <span class="field-label" data-i18n="maxSize">أقصى دقة</span>
+              <div class="select-wrap"><select id="sizeSel" dir="ltr"></select><span class="select-chevron"><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="bitrate">معدل البت</span>
+              <div class="select-wrap"><select id="bitrateSel" dir="ltr"></select><span class="select-chevron"><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="maxFps">أقصى إطارات</span>
+              <div class="select-wrap"><select id="fpsSel" dir="ltr"></select><span class="select-chevron"><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="codec">الترميز</span>
+              <div class="select-wrap"><select id="codecSel" dir="ltr"></select><span class="select-chevron"><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Options card -->
+        <section class="card reveal" style="--d:2">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="title-ico"><svg class="icon"><use href="#i-tune"/></svg></span>
+              <h2 data-i18n="optionsTitle">الخيارات</h2>
+            </div>
+          </div>
+          <div class="toggles-grid" id="togglesGrid">
+            <label class="toggle-item"><input type="checkbox" data-opt="audio"><span class="switch"></span><span class="toggle-text" data-i18n="optAudio">تشغيل الصوت</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="readonly"><span class="switch"></span><span class="toggle-text" data-i18n="optReadonly">للقراءة فقط (بدون تحكم)</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="stay_awake"><span class="switch"></span><span class="toggle-text" data-i18n="optStayAwake">إبقاء الشاشة مضاءة</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="borderless"><span class="switch"></span><span class="toggle-text" data-i18n="optBorderless">بدون إطار للنافذة</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="screen_off"><span class="switch"></span><span class="toggle-text" data-i18n="optScreenOff">إطفاء شاشة الهاتف</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="keep_active"><span class="switch"></span><span class="toggle-text" data-i18n="optKeepActive">إبقاء الجلسة نشطة</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="show_touches"><span class="switch"></span><span class="toggle-text" data-i18n="optShowTouches">إظهار اللمسات</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="power_off_close"><span class="switch"></span><span class="toggle-text" data-i18n="optPowerOffClose">إيقاف الهاتف عند الإغلاق</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="on_top"><span class="switch"></span><span class="toggle-text" data-i18n="optOnTop">دائمًا في الأعلى</span></label>
+            <label class="toggle-item"><input type="checkbox" data-opt="fullscreen"><span class="switch"></span><span class="toggle-text" data-i18n="optFullscreen">ملء الشاشة</span></label>
+          </div>
+          <div class="record-panel" id="recordPanel">
+            <div class="record-head">
+              <label class="toggle-item record-toggle"><input type="checkbox" id="recordChk" data-opt="record"><span class="switch"></span><span class="toggle-text strong" data-i18n="optRecord">تسجيل الشاشة</span></label>
+              <span class="badge-soft">MKV</span>
+              <span class="record-note" data-i18n="recordNote">يُحفظ الفيديو بصيغة MKV آمنة</span>
+            </div>
+            <div class="record-row">
+              <div class="folder-input">
+                <svg class="icon"><use href="#i-folder"/></svg>
+                <input id="recordDir" type="text" readonly tabindex="-1" dir="ltr">
+              </div>
+              <button class="btn btn-soft btn-sm" id="browseBtn"><svg class="icon"><use href="#i-folder-open"/></svg><span data-i18n="browse">استعراض</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Promo: Couponier -->
+        <section class="card promo-card reveal" style="--d:3" id="promoCard">
+          <div class="promo-logo"><img src="img/couponier-logo.png" alt="Couponier" draggable="false"></div>
+          <div class="promo-text">
+            <div class="promo-head">
+              <span class="promo-eyebrow">COUPONIER.NET</span>
+              <span class="promo-ad" data-i18n="promoAd">إعلان</span>
+            </div>
+            <div class="promo-title" data-i18n="promoTitle">وفّر أكثر… وتسوّق أذكى مع كوبونيير</div>
+            <div class="promo-desc" data-i18n="promoDesc">أفضل الكوبونات والعروض العالمية — 5 لغات ومساعد ذكاء اصطناعي.</div>
+          </div>
+          <button class="promo-close" id="promoClose" data-i18n-title="closeTitle"><svg class="icon"><use href="#i-x"/></svg></button>
+          <button class="btn btn-promo" id="promoBtn" data-i18n-title="promoTitleAttr">
+            <span data-i18n="promoCta">زيارة الموقع</span>
+            <svg class="icon"><use href="#i-external"/></svg>
+          </button>
+        </section>
+      </div>
+
+      <div class="col-right">
+        <section class="card log-card reveal" style="--d:2">
+          <div class="card-head log-head">
+            <div class="card-title">
+              <span class="title-ico"><svg class="icon"><use href="#i-terminal"/></svg></span>
+              <h2 data-i18n="logTitle">سجل التشغيل</h2>
+              <span class="rec-live" id="recLive" hidden><span class="rec-live-dot"></span><span>REC</span><span id="recTimer">00:00</span></span>
+            </div>
+            <div class="log-tools">
+              <button class="tool-btn" id="copyLogBtn" data-i18n-title="copyTitle"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="copy">نسخ</span></button>
+              <button class="tool-btn" id="clearLogBtn" data-i18n-title="clearTitle"><svg class="icon"><use href="#i-trash"/></svg><span data-i18n="clear">مسح</span></button>
+            </div>
+          </div>
+          <div class="alert" id="alertBox" data-kind="info" hidden>
+            <span class="alert-icon"><svg class="icon"><use id="alertIcon" href="#i-info"/></svg></span>
+            <span class="alert-text" id="alertText"></span>
+            <button class="alert-close" id="alertClose" aria-label="close"><svg class="icon"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="terminal" id="terminal">
+            <div class="terminal-empty" id="terminalEmpty">
+              <div class="te-line"><span class="te-prompt">~/Screnova</span><span class="te-dollar">$</span><span data-i18n="emptyCmd">ابدأ الاتصال بالهاتف</span><span class="te-cursor"></span></div>
+              <p class="te-hint" data-i18n="emptyHint">اضغط «تشغيل المرآة» وستظهر هنا كل رسائل scrcpy و ADB.</p>
+            </div>
+            <div class="log-content" id="logContent" dir="ltr"></div>
+          </div>
+          <div class="log-foot">
+            <div class="lf-left"><span class="lf-dot" id="logDot"></span><span id="logFootText"></span></div>
+            <div class="lf-right" id="renderInfo" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Wireless quick setup wizard -->
+  <div class="modal-backdrop" id="wifiModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+      <div class="modal-head">
+        <div class="card-title">
+          <span class="title-ico"><svg class="icon"><use href="#i-wifi"/></svg></span>
+          <h2 id="wizTitle" data-i18n="wifiTitle">الاتصال اللاسلكي</h2>
+        </div>
+        <button class="alert-close modal-close" id="wifiClose" data-i18n-title="closeTitle"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Section 1: USB quick enable (all versions, best for Android <= 10) -->
+        <section class="wiz-section">
+          <div class="wiz-head">
+            <span class="wiz-num">1</span>
+            <div class="wiz-head-text">
+              <h3 data-i18n="wizUsbTitle">تفعيل سريع عبر USB (كل الإصدارات)</h3>
+              <p data-i18n="wizUsbDesc">يفعّل tcpip 5555، يقرأ عنوان IP للهاتف تلقائيًا ثم يتصل به دون كتابة أي أوامر.</p>
+            </div>
+          </div>
+          <div class="wiz-device" id="wizDeviceRow" data-kind="warn">
+            <svg class="icon"><use href="#i-usb"/></svg><span id="wizDeviceText"></span>
+          </div>
+          <div class="wiz-steps" id="wizSteps">
+            <div class="wiz-step" data-step="tcpip"><span class="wiz-step-dot"></span><span data-i18n="wizStepTcpip">تفعيل وضع TCP (المنفذ 5555)</span></div>
+            <div class="wiz-step" data-step="ip"><span class="wiz-step-dot"></span><span data-i18n="wizStepIp">قراءة عنوان IP للهاتف</span></div>
+            <div class="wiz-step" data-step="connect"><span class="wiz-step-dot"></span><span data-i18n="wizStepConnect">الاتصال عبر Wi-Fi</span></div>
+          </div>
+          <div class="wiz-actions">
+            <button class="btn btn-primary btn-md" id="wizTcpipBtn">
+              <span class="btn-ico"><svg class="icon"><use href="#i-bolt"/></svg></span>
+              <span data-i18n="wizEnableBtn">تمكين اللاسلكي والاتصال</span>
+            </button>
+          </div>
+          <div class="wiz-result" id="wizUsbResult" hidden></div>
+        </section>
+
+        <div class="wiz-divider"><span data-i18n="wizOr">أو</span></div>
+
+        <!-- Section 2: Android 11+ pairing -->
+        <section class="wiz-section">
+          <div class="wiz-head">
+            <span class="wiz-num">2</span>
+            <div class="wiz-head-text">
+              <h3 data-i18n="wizPairTitle">إقران أندرويد 11 فأحدث (تصحيح USB اللاسلكي)</h3>
+              <p data-i18n="wizPairDesc">من الهاتف: خيارات المطور ← تصحيح USB اللاسلكي ← «إقران الجهاز برمز إقران»، ثم انسخ العنوان والرمز هنا.</p>
+            </div>
+          </div>
+          <div class="wiz-grid">
+            <label class="wiz-field">
+              <span data-i18n="wizPairAddr">عنوان الإقران (IP:منفذ)</span>
+              <input id="wizPairAddr" type="text" dir="ltr" placeholder="192.168.1.23:37123" spellcheck="false" autocomplete="off">
+            </label>
+            <label class="wiz-field wiz-code">
+              <span data-i18n="wizPairCode">رمز الإقران</span>
+              <input id="wizPairCode" type="text" dir="ltr" placeholder="123456" maxlength="8" inputmode="numeric" autocomplete="off">
+            </label>
+            <button class="btn btn-soft btn-md wiz-pair-btn" id="wizPairBtn">
+              <span class="btn-ico"><svg class="icon"><use href="#i-link"/></svg></span>
+              <span data-i18n="wizPairBtn">إقران</span>
+            </button>
+          </div>
+          <div class="wiz-connect-row" id="wizConnectRow" hidden>
+            <label class="wiz-field wiz-grow">
+              <span data-i18n="wizConnectAddr">عنوان الاتصال (IP:منفذ من شاشة Wireless debugging)</span>
+              <input id="wizConnectAddr" type="text" dir="ltr" placeholder="192.168.1.23:41235" spellcheck="false" autocomplete="off">
+            </label>
+            <button class="btn btn-primary btn-md wiz-connect-btn" id="wizConnectBtn">
+              <span class="btn-ico"><svg class="icon"><use href="#i-wifi"/></svg></span>
+              <span data-i18n="wizConnectBtn">اتصال</span>
+            </button>
+          </div>
+          <div class="wiz-result" id="wizPairResult" hidden></div>
+        </section>
+
+        <!-- ADB maintenance -->
+        <div class="wiz-maint">
+          <span class="wiz-maint-label" data-i18n="wizMaint">صيانة ADB</span>
+          <button class="tool-btn" id="wizRestartAdb">
+            <svg class="icon"><use href="#i-refresh"/></svg>
+            <span data-i18n="wizRestartAdbBtn">إعادة تشغيل خادم ADB</span>
+          </button>
+          <span class="wiz-maint-status" id="wizMaintStatus"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
